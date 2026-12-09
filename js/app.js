@@ -49,5 +49,34 @@
       filterStories();
     });
   });
+
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+      mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+      mobileMenuToggle.querySelector('.menu-glyph').textContent = isOpen ? '☰' : '×';
+      mobileMenu.hidden = isOpen;
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.hidden = true;
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenuToggle.setAttribute('aria-label', 'Abrir menú');
+        mobileMenuToggle.querySelector('.menu-glyph').textContent = '☰';
+      });
+    });
+    document.addEventListener('click', event => {
+      if (!mobileMenu.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+        mobileMenu.hidden = true;
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenuToggle.setAttribute('aria-label', 'Abrir menú');
+        mobileMenuToggle.querySelector('.menu-glyph').textContent = '☰';
+      }
+    });
+  }
+
   genreButtons.forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
 })();
