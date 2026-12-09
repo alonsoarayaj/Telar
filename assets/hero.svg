@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9b27c"/><stop offset=".48" stop-color="#f4d6a6"/><stop offset="1" stop-color="#7e6b59"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#9c8874"/><stop offset="1" stop-color="#3e4a43"/></linearGradient>
+ <linearGradient id="cloak" x2="1" y2="1"><stop stop-color="#a84c24"/><stop offset="1" stop-color="#4c281e"/></linearGradient>
+</defs>
+<rect width="1400" height="700" fill="url(#sky)"/>
+<circle cx="1030" cy="270" r="105" fill="#ffe6b3" opacity=".8"/>
+<path d="M0 440 180 280 310 390 500 210 700 410 900 220 1120 390 1300 245 1400 340V700H0Z" fill="#c39b76" opacity=".8"/>
+<path d="m0 510 220-180 160 120 210-240 190 250 180-210 180 190 160-150 100 110v300H0Z" fill="url(#mount)"/>
+<path d="m0 570 250-150 180 120 220-170 220 170 180-130 180 120 170-100v270H0Z" fill="#46554a"/>
+<path d="M0 610q260-130 480-30t450-20 470 0v140H0Z" fill="#283d33"/>
+<path d="M180 600q180-70 310 0t260 0 300-10 350 10v100H180Z" fill="#62704b"/>
+<path d="M1140 0q-90 80-40 150t-20 120q130-65 160-180V0Z" fill="#55452f" opacity=".55"/>
+<g fill="#4b3526"><path d="M1100 0q-20 100 80 130l-5 12q-130-35-100-142z"/><path d="M1200 0q-30 100 80 165l-8 12q-125-65-90-177z"/></g>
+<g transform="translate(610 350)">
+ <ellipse cx="35" cy="265" rx="90" ry="18" fill="#182a25" opacity=".45"/>
+ <path d="M15 78q30-35 65 0l35 155-115 0z" fill="url(#cloak)"/>
+ <circle cx="48" cy="57" r="23" fill="#4b3024"/>
+ <path d="M26 50q18-43 45-10l-3 18-43 4z" fill="#38271e"/>
+ <path d="M20 100 0 225l35 20 35-130z" fill="#6d3927"/>
+ <path d="M82 105 115 215l-25 12-28-95z" fill="#8a492d"/>
+ <path d="M28 225 12 285h24l22-60M75 225l5 60h23l-10-62" fill="#30251f"/>
+ <path d="M2 285h39M76 285h33" stroke="#241d18" stroke-width="9" stroke-linecap="round"/>
+ <path d="M35 85q30 0 50 25" stroke="#d4a06a" stroke-width="7" fill="none"/>
+</g>
+<g fill="#d99a46" opacity=".85"><path d="M90 700q30-80 55-120 0 80 40 120z"/><path d="M1260 700q-10-90 20-150 25 70 70 150z"/></g>
+</svg>
