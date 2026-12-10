@@ -22,7 +22,7 @@
       </nav>
     </div>
     <div class="header-actions">
-      <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema"><span class="theme-icon">☾</span></button>
+      <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema" aria-pressed="false"><span class="switch-track"><span class="switch-icon switch-sun" aria-hidden="true">☀</span><span class="switch-icon switch-moon" aria-hidden="true">☾</span><span class="switch-thumb"></span></span></button>
       <a class="login-link" href="#login">Iniciar sesión</a>
       <a class="register-link" href="#registro">Registrarse</a>
     </div>
@@ -43,27 +43,16 @@
   <main id="descubrir">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Relato destacado</p>
-        <h1 id="hero-title">Historias que<br>se eligen</h1>
-        <p class="hero-description">Descubre relatos interactivos con múltiples caminos y desenlaces.</p>
-        <p class="hero-meta"><span class="meta-leaf">✧</span> Aventura <i>·</i> Relato interactivo</p>
+        <h1 id="hero-title">Telar: Un lugar en donde confluimos quienes amamos los relatos interactivos.</h1>
         <div class="hero-buttons">
-          <a class="button button-primary" href="#destacados"><span>▶</span> Explorar historia</a>
-          <a class="button button-secondary" href="#crear"><span>↗</span> Crear un relato</a>
+          <a class="button button-primary" href="https://alonsoarayaj.github.io/TelarApp/"><span>↗</span> Crear un relato</a>
         </div>
       </div>
       <div class="hero-art" role="img" aria-label="Viajero contemplando un valle montañoso al atardecer"></div>
       <div class="hero-caption">Una historia. Infinitos caminos.</div>
     </section>
 
-    <section id="generos" class="genre-strip" aria-label="Explorar por género">
-      <button class="genre active" data-genre="Todos"><span>✧</span> Todos</button>
-      <button class="genre" data-genre="Aventura"><span>◇</span> Aventura</button>
-      <button class="genre" data-genre="Misterio"><span>⌕</span> Misterio</button>
-      <button class="genre" data-genre="Fantasía"><span>♜</span> Fantasía</button>
-      <button class="genre" data-genre="Ciencia ficción"><span>✳</span> Ciencia ficción</button>
-      <button class="genre" data-genre="Terror"><span>☾</span> Terror</button>
-    </section>
+
 
     <section id="destacados" class="content-section">
       <div class="section-heading">
