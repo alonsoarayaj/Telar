@@ -156,6 +156,49 @@
     }
   }
 
+  async function loadRecentStories() {
+    const recentStories = document.getElementById('recientes');
+    if (!recentStories) return;
+    try {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/stories?select=id,title,created_at&order=created_at.desc&limit=3`, {
+        headers: { apikey: SUPABASE_KEY }
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      const stories = await response.json();
+      recentStories.replaceChildren();
+      if (!stories.length) {
+        recentStories.innerHTML = '<p class="recent-status">Aún no hay historias publicadas.</p>';
+        return;
+      }
+      stories.forEach((story, index) => {
+        const article = document.createElement('article');
+        article.className = 'recent-card';
+        const link = document.createElement('a');
+        link.className = 'recent-story-link';
+        link.href = `https://alonsoarayaj.github.io/TelarApp/leer.html?id=${encodeURIComponent(story.id)}`;
+        const image = document.createElement('img');
+        image.src = `assets/covers/${['mountain.svg', 'blossom.svg', 'library.svg'][index % 3]}`;
+        image.alt = '';
+        const details = document.createElement('div');
+        const title = document.createElement('h3');
+        title.textContent = story.title || 'Historia sin título';
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = 'Historia interactiva';
+        const date = document.createElement('p');
+        date.className = 'recent-date';
+        date.textContent = story.created_at ? new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium' }).format(new Date(story.created_at)) : '';
+        details.append(title, tag, date);
+        link.append(image, details);
+        article.append(link);
+        recentStories.append(article);
+      });
+    } catch (error) {
+      console.error('Cargar historias recientes:', error);
+      recentStories.innerHTML = '<p class="recent-status">No se pudieron cargar las historias recientes.</p>';
+    }
+  }
+
   if (window.supabase && window.supabase.createClient) {
     authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -163,6 +206,7 @@
     authClient.auth.getSession().then(({ data }) => updateAccount(data.session));
     authClient.auth.onAuthStateChange((_event, session) => updateAccount(session));
   }
+  loadRecentStories();
 
   document.querySelectorAll('.auth-open').forEach(button => {
     button.addEventListener('click', () => openAuth(button.dataset.authMode));
