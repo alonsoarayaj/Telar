@@ -7,10 +7,8 @@
   <meta name="description" content="Descubre relatos interactivos con múltiples caminos y desenlaces.">
   <title>Telar — Historias que se eligen</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -26,8 +24,12 @@
     </div>
     <div class="header-actions">
       <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema" aria-pressed="false"><span class="switch-track"><span class="switch-icon switch-sun" aria-hidden="true">☀</span><span class="switch-icon switch-moon" aria-hidden="true">☾</span><span class="switch-thumb"></span></span></button>
-      <a class="login-link" href="#login">Iniciar sesión</a>
-      <a class="register-link" href="#registro">Registrarse</a>
+      <button class="login-link auth-open" type="button" data-auth-mode="login">Iniciar sesión</button>
+      <button class="register-link auth-open" type="button" data-auth-mode="register">Registrarse</button>
+      <div class="account-menu" id="accountMenu" hidden>
+        <button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"></button>
+        <div class="account-popover" id="accountPopover" hidden><span id="accountEmail" class="account-email"></span><button id="signOutButton" type="button">Cerrar sesión</button></div>
+      </div>
     </div>
     <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
       <span class="menu-glyph">☰</span>
@@ -38,12 +40,12 @@
       <a href="#comunidad">Comunidad</a>
       <a href="#contacto">Contacto</a>
       <div class="mobile-menu-divider"></div>
-      <a href="#login">Iniciar sesión</a>
-      <a class="mobile-register" href="#registro">Registrarse</a>
+      <button class="mobile-auth auth-open" type="button" data-auth-mode="login">Iniciar sesión</button>
+      <button class="mobile-auth mobile-register auth-open" type="button" data-auth-mode="register">Registrarse</button>
     </nav>
   </header>
 
-  <main>
+  <main id="descubrir">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art">
         <img src="assets/favicon.svg" alt="" class="hero-logo">
@@ -57,40 +59,43 @@
       </div>
     </section>
 
+
+
     <section id="destacados" class="content-section">
       <div class="section-heading">
         <div><p class="section-kicker">Para perderse un rato</p><h2>Trabajos destacados</h2></div>
         <a href="#destacados" class="see-all">Ver más <span>→</span></a>
       </div>
-      <div class="featured-grid">
-        <article class="story-card">
+      <div id="featuredGrid" class="featured-grid">
+        <article class="story-card" data-genre="Aventura" data-search="la isla de los secretos elena rivas aventura">
           <img src="assets/covers/isla.svg" alt="Faro sobre una isla al atardecer">
           <div class="story-info"><span class="tag">Aventura</span><h3>La isla de los secretos</h3><p class="author"><span class="author-avatar">ER</span> Elena Rivas</p><div class="rating"><span>★</span> 4,8 <small>· 12 mar 2025</small></div></div>
         </article>
-        <article class="story-card">
+        <article class="story-card" data-genre="Fantasía" data-search="el último dragón marco velarde fantasía">
           <img src="assets/covers/dragon.svg" alt="Dragón sobre montañas iluminadas">
           <div class="story-info"><span class="tag">Fantasía</span><h3>El último dragón</h3><p class="author"><span class="author-avatar alt">MV</span> Marco Velarde</p><div class="rating"><span>★</span> 4,7 <small>· 8 mar 2025</small></div></div>
         </article>
-        <article class="story-card">
+        <article class="story-card" data-genre="Ciencia ficción" data-search="ecos del mañana lucía torres ciencia ficción">
           <img src="assets/covers/space.svg" alt="Astronauta en el espacio">
           <div class="story-info"><span class="tag">Ciencia ficción</span><h3>Ecos del mañana</h3><p class="author"><span class="author-avatar alt2">LT</span> Lucía Torres</p><div class="rating"><span>★</span> 4,6 <small>· 2 mar 2025</small></div></div>
         </article>
-        <article class="story-card">
+        <article class="story-card" data-genre="Aventura" data-search="el bosque de las decisiones javier mora aventura">
           <img src="assets/covers/forest.svg" alt="Sendero luminoso en un bosque">
           <div class="story-info"><span class="tag">Aventura</span><h3>El bosque de las decisiones</h3><p class="author"><span class="author-avatar alt3">JM</span> Javier Mora</p><div class="rating"><span>★</span> 4,7 <small>· 26 feb 2025</small></div></div>
         </article>
-        <article class="story-card">
+        <article class="story-card" data-genre="Misterio" data-search="carta desde ravenholt sofía aguilar misterio">
           <img src="assets/covers/castle.svg" alt="Castillo antiguo entre montañas">
           <div class="story-info"><span class="tag">Misterio</span><h3>Carta desde Ravenholt</h3><p class="author"><span class="author-avatar alt4">SA</span> Sofía Aguilar</p><div class="rating"><span>★</span> 4,5 <small>· 20 feb 2025</small></div></div>
         </article>
-        <article class="story-card">
+        <article class="story-card" data-genre="Aventura" data-search="nueve vidas tomás ortega aventura">
           <img src="assets/covers/ship.svg" alt="Velero navegando en mar abierto">
           <div class="story-info"><span class="tag">Aventura</span><h3>Nueve vidas</h3><p class="author"><span class="author-avatar alt5">TO</span> Tomás Ortega</p><div class="rating"><span>★</span> 4,6 <small>· 18 feb 2025</small></div></div>
         </article>
       </div>
+      <p id="emptyState" class="empty-state" hidden>No encontramos relatos con esa búsqueda.</p>
     </section>
 
-    <section class="content-section">
+    <section class="content-section recent-section">
       <div class="section-heading">
         <div><p class="section-kicker">Nuevas voces, nuevos mundos</p><h2>Trabajos recientes</h2></div>
         <a href="#recientes" class="see-all">Ver más <span>→</span></a>
@@ -102,6 +107,28 @@
       </div>
     </section>
 
+
   </main>
+
+  <div class="auth-modal" id="authModal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="auth-close" type="button" aria-label="Cerrar" data-auth-close>×</button>
+      <p class="auth-kicker">TELAR · TU ESPACIO CREATIVO</p>
+      <h2 id="authTitle">Bienvenido de nuevo</h2>
+      <p class="auth-description" id="authDescription">Inicia sesión para publicar tus relatos.</p>
+      <button class="google-button" id="googleAuth" type="button"><span aria-hidden="true">G</span> Continuar con Google</button>
+      <div class="auth-divider"><span>o con tu correo</span></div>
+      <form id="authForm" novalidate>
+        <label class="auth-field" id="usernameField" hidden>Nombre de usuario<input id="authUsername" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="tu_nombre"></label>
+        <label class="auth-field">Correo electrónico<input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
+        <label class="auth-field">Contraseña<input id="authPassword" name="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Al menos 6 caracteres"></label>
+        <button class="auth-submit" id="authSubmit" type="submit">Iniciar sesión</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">¿Aún no tienes cuenta? <button type="button" data-auth-mode="register">Registrarse</button></p>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      <p class="auth-legal">Al continuar, aceptas usar Telar de forma respetuosa con la comunidad.</p>
+    </section>
+  </div>
 </body>
 </html>
