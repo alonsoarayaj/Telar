@@ -83,11 +83,15 @@ h1{font-size:clamp(42px,5vw,68px);line-height:.99;letter-spacing:-2px;margin:0 0
 .rating small{font-size:10px;color:var(--muted);margin-left:2px}
 .recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .recent-card{display:flex;align-items:stretch;gap:14px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+.recent-story-link{display:flex;align-items:stretch;gap:14px;width:100%;color:inherit;text-decoration:none}
 .recent-card>img{width:104px;aspect-ratio:1/1.12;object-fit:cover;border-radius:8px}
+.recent-story-link>img{width:104px;aspect-ratio:1/1.12;object-fit:cover;border-radius:8px}
 .recent-card>div{padding:3px 0;min-width:0}
+.recent-story-link>div{padding:3px 0;min-width:0}
 .recent-card h3{font-size:17px;line-height:1.2;margin:0 0 8px}
 .recent-card .tag{margin-bottom:8px}
 .recent-card .author{margin-bottom:5px}
+.recent-date{margin:10px 0 0;color:var(--muted);font-size:11px}.recent-status{grid-column:1/-1;padding:28px;text-align:center;color:var(--muted)}
 .creator-callout{border:1px solid var(--line);border-radius:16px;padding:30px 36px;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .creator-callout h2{font-size:28px;line-height:1.15}
 .empty-state{padding:28px;text-align:center;color:var(--muted)}
