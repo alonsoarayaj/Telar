@@ -7,6 +7,9 @@
   <meta name="description" content="Descubre relatos interactivos con múltiples caminos y desenlaces.">
   <title>Telar — Historias que se eligen</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="js/app.js"></script>
 </head>
@@ -40,54 +43,54 @@
     </nav>
   </header>
 
-  <main id="descubrir">
+  <main>
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art">
+        <img src="assets/favicon.svg" alt="" class="hero-logo">
+        <span class="hero-brand-name">Telar</span>
+      </div>
       <div class="hero-copy">
         <h1 id="hero-title">Un lugar en donde confluimos quienes amamos los relatos interactivos.</h1>
         <div class="hero-buttons">
           <a class="button button-primary" href="https://alonsoarayaj.github.io/TelarApp/"><span>↗</span> Crear un relato</a>
         </div>
       </div>
-      <div class="hero-art" role="img" aria-label="Logotipo de Telar"></div>
     </section>
-
-
 
     <section id="destacados" class="content-section">
       <div class="section-heading">
         <div><p class="section-kicker">Para perderse un rato</p><h2>Trabajos destacados</h2></div>
         <a href="#destacados" class="see-all">Ver más <span>→</span></a>
       </div>
-      <div id="featuredGrid" class="featured-grid">
-        <article class="story-card" data-genre="Aventura" data-search="la isla de los secretos elena rivas aventura">
+      <div class="featured-grid">
+        <article class="story-card">
           <img src="assets/covers/isla.svg" alt="Faro sobre una isla al atardecer">
           <div class="story-info"><span class="tag">Aventura</span><h3>La isla de los secretos</h3><p class="author"><span class="author-avatar">ER</span> Elena Rivas</p><div class="rating"><span>★</span> 4,8 <small>· 12 mar 2025</small></div></div>
         </article>
-        <article class="story-card" data-genre="Fantasía" data-search="el último dragón marco velarde fantasía">
+        <article class="story-card">
           <img src="assets/covers/dragon.svg" alt="Dragón sobre montañas iluminadas">
           <div class="story-info"><span class="tag">Fantasía</span><h3>El último dragón</h3><p class="author"><span class="author-avatar alt">MV</span> Marco Velarde</p><div class="rating"><span>★</span> 4,7 <small>· 8 mar 2025</small></div></div>
         </article>
-        <article class="story-card" data-genre="Ciencia ficción" data-search="ecos del mañana lucía torres ciencia ficción">
+        <article class="story-card">
           <img src="assets/covers/space.svg" alt="Astronauta en el espacio">
           <div class="story-info"><span class="tag">Ciencia ficción</span><h3>Ecos del mañana</h3><p class="author"><span class="author-avatar alt2">LT</span> Lucía Torres</p><div class="rating"><span>★</span> 4,6 <small>· 2 mar 2025</small></div></div>
         </article>
-        <article class="story-card" data-genre="Aventura" data-search="el bosque de las decisiones javier mora aventura">
+        <article class="story-card">
           <img src="assets/covers/forest.svg" alt="Sendero luminoso en un bosque">
           <div class="story-info"><span class="tag">Aventura</span><h3>El bosque de las decisiones</h3><p class="author"><span class="author-avatar alt3">JM</span> Javier Mora</p><div class="rating"><span>★</span> 4,7 <small>· 26 feb 2025</small></div></div>
         </article>
-        <article class="story-card" data-genre="Misterio" data-search="carta desde ravenholt sofía aguilar misterio">
+        <article class="story-card">
           <img src="assets/covers/castle.svg" alt="Castillo antiguo entre montañas">
           <div class="story-info"><span class="tag">Misterio</span><h3>Carta desde Ravenholt</h3><p class="author"><span class="author-avatar alt4">SA</span> Sofía Aguilar</p><div class="rating"><span>★</span> 4,5 <small>· 20 feb 2025</small></div></div>
         </article>
-        <article class="story-card" data-genre="Aventura" data-search="nueve vidas tomás ortega aventura">
+        <article class="story-card">
           <img src="assets/covers/ship.svg" alt="Velero navegando en mar abierto">
           <div class="story-info"><span class="tag">Aventura</span><h3>Nueve vidas</h3><p class="author"><span class="author-avatar alt5">TO</span> Tomás Ortega</p><div class="rating"><span>★</span> 4,6 <small>· 18 feb 2025</small></div></div>
         </article>
       </div>
-      <p id="emptyState" class="empty-state" hidden>No encontramos relatos con esa búsqueda.</p>
     </section>
 
-    <section class="content-section recent-section">
+    <section class="content-section">
       <div class="section-heading">
         <div><p class="section-kicker">Nuevas voces, nuevos mundos</p><h2>Trabajos recientes</h2></div>
         <a href="#recientes" class="see-all">Ver más <span>→</span></a>
@@ -99,9 +102,6 @@
       </div>
     </section>
 
-
   </main>
-
-  
 </body>
 </html>
