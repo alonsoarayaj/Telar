@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   const themeButton = document.getElementById('themeToggle');
-  const themeIcon = themeButton.querySelector('.theme-icon');
+
   const searchInput = document.getElementById('searchInput');
   const genreButtons = [...document.querySelectorAll('.genre')];
   const cards = [...document.querySelectorAll('.story-card')];
@@ -15,8 +15,9 @@
   function setTheme(theme) {
     root.dataset.theme = theme;
     const dark = theme === 'dark';
-    themeIcon.textContent = dark ? '☀' : '☾';
     themeButton.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.dataset.mode = dark ? 'dark' : 'light';
     document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#241811' : '#f5efe5');
     localStorage.setItem('telar-theme', theme);
   }
@@ -26,7 +27,7 @@
   });
 
   function filterStories() {
-    const term = searchInput.value.trim().toLocaleLowerCase('es');
+    const term = searchInput ? searchInput.value.trim().toLocaleLowerCase('es') : '';
     let visible = 0;
     cards.forEach(card => {
       const matchesGenre = activeGenre === 'Todos' || card.dataset.genre === activeGenre;
@@ -37,7 +38,7 @@
     emptyState.hidden = visible !== 0;
   }
 
-  searchInput.addEventListener('input', filterStories);
+  if (searchInput) searchInput.addEventListener('input', filterStories);
   genreButtons.forEach(button => {
     button.addEventListener('click', () => {
       activeGenre = button.dataset.genre;
@@ -53,27 +54,29 @@
   const mobileMenuToggle = document.getElementById('mobileMenuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   if (mobileMenuToggle && mobileMenu) {
-    mobileMenuToggle.addEventListener('click', () => {
+    const menuGlyph = mobileMenuToggle.querySelector('.menu-glyph');
+    const closeMobileMenu = () => {
+      mobileMenu.hidden = true;
+      mobileMenuToggle.setAttribute('aria-expanded', 'false');
+      mobileMenuToggle.setAttribute('aria-label', 'Abrir menú');
+      if (menuGlyph) menuGlyph.textContent = '☰';
+    };
+    mobileMenuToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
       const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
       mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
       mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
-      mobileMenuToggle.querySelector('.menu-glyph').textContent = isOpen ? '☰' : '×';
+      if (menuGlyph) menuGlyph.textContent = isOpen ? '☰' : '×';
       mobileMenu.hidden = isOpen;
     });
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        mobileMenu.hidden = true;
-        mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        mobileMenuToggle.setAttribute('aria-label', 'Abrir menú');
-        mobileMenuToggle.querySelector('.menu-glyph').textContent = '☰';
+        closeMobileMenu();
       });
     });
     document.addEventListener('click', event => {
       if (!mobileMenu.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
-        mobileMenu.hidden = true;
-        mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        mobileMenuToggle.setAttribute('aria-label', 'Abrir menú');
-        mobileMenuToggle.querySelector('.menu-glyph').textContent = '☰';
+        closeMobileMenu();
       }
     });
   }
