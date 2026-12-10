@@ -86,7 +86,7 @@
 
   /* ---------- Cuentas Telar · Supabase Auth ---------- */
   const SUPABASE_URL = 'https://qxjlsdemrmdazpurirtd.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_3SiKufi9GFibsJ5XJlr77dQ_3ruTDqZD';
+  const SUPABASE_KEY = 'sb_publishable_pib7hj2GDRmXbiQ8sPpJwg_IbdnajHn';
   const authModal = document.getElementById('authModal');
   const authForm = document.getElementById('authForm');
   const authTitle = document.getElementById('authTitle');
