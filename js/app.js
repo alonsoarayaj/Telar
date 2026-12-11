@@ -275,25 +275,70 @@
   }
 
   async function fetchRecent() {
-    const base = SUPABASE_URL + '/rest/v1/stories?order=created_at.desc&limit=' + RECENT_MAX + '&select=';
-    /* primero con el nombre del autor; si la base aún no tiene perfiles, sin él */
-    for (const columns of ['id,title,created_at,author_id,profiles(username)', 'id,title,created_at']) {
+    const base = SUPABASE_URL + '/rest/v1/stories';
+    /* Primero intenta incluir el nombre del autor; si falla la relación profiles,
+       vuelve a consultar solo las columnas básicas para poder mostrar las historias. */
+    const columnOptions = [
+      'id,title,created_at,author_id,profiles(username)',
+      'id,title,created_at'
+    ];
+
+    for (let index = 0; index < columnOptions.length; index++) {
+      const params = new URLSearchParams({
+        select: columnOptions[index],
+        order: 'created_at.desc',
+        limit: String(RECENT_MAX)
+      });
+
       try {
-        const response = await fetch(base + columns, { headers: { apikey: SUPABASE_KEY } });
-        if (response.ok) return await response.json();
-      } catch (error) { /* sin conexión: se intenta con la siguiente consulta */ }
+        const response = await fetch(base + '?' + params.toString(), {
+          method: 'GET',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Accept: 'application/json'
+          },
+          cache: 'no-store'
+        });
+
+        if (response.ok) {
+          const stories = await response.json();
+          console.info('[Telar] Load Recent: consulta correcta; historias recibidas:', stories.length);
+          return stories;
+        }
+
+        const detail = await response.text();
+        console.error(
+          '[Telar] Load Recent: falló la consulta', index + 1,
+          '| HTTP:', response.status,
+          '| respuesta:', detail
+        );
+      } catch (error) {
+        console.error('[Telar] Load Recent: error de red en la consulta', index + 1, error);
+      }
     }
+
+    console.error('[Telar] Load Recent: no fue posible recuperar historias de Supabase. Se mantienen las tarjetas existentes.');
     return null;
   }
 
   async function loadRecent() {
-    if (!recentGrid) return;
+    if (!recentGrid) {
+      console.warn('[Telar] Load Recent: no se encontró el contenedor #recientes.');
+      return;
+    }
+
     const stories = await fetchRecent();
-    if (!stories || !stories.length) return;
+    if (!stories) return;
+    if (!stories.length) {
+      console.info('[Telar] Load Recent: Supabase respondió correctamente, pero no hay historias para mostrar.');
+      return;
+    }
+
     recentGrid.innerHTML = stories.map(recentCard).join('');
     demoRecent.slice(0, Math.max(0, RECENT_MAX - stories.length)).forEach(card => recentGrid.appendChild(card));
   }
 
+  console.info('[Telar] app.js actualizado: Load Recent inicializado.');
   loadRecent();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadRecent(); });
 
