@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe5">
+  <title>Autor — Telar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .autor-wrap{max-width:760px;margin:0 auto;padding:44px 5% 70px}
+    .autor-perfil{display:flex;gap:26px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+    .autor-avatar{width:120px;height:120px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;color:#fff;font:700 40px/1 'Playfair Display',serif;user-select:none}
+    .autor-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .autor-perfil h1{margin:0 0 8px;font:600 34px/1.15 'Playfair Display',serif;letter-spacing:-.5px;overflow-wrap:anywhere}
+    .autor-bio{margin:0;color:var(--muted);font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+    .autor-obras{margin-top:28px}
+    .autor-obras h2{margin:0 0 10px;font:600 22px 'Playfair Display',serif}
+    .autor-obras p{margin:0;color:var(--muted)}
+    .autor-error{text-align:center;color:var(--muted);padding:60px 0}
+    @media(max-width:560px){.autor-perfil{flex-direction:column;align-items:center;text-align:center;padding:24px}.autor-avatar{width:104px;height:104px;font-size:34px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a class="brand" href="./" aria-label="Telar, inicio"><img src="assets/favicon.svg" alt="" class="brand-mark"><span>Telar</span></a>
+    </div>
+  </header>
+  <main class="autor-wrap" id="autor">
+    <p class="autor-error" id="estado">Cargando autor…</p>
+  </main>
+  <script src="js/autor.js"></script>
+</body>
+</html>
