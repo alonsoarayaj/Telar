@@ -28,7 +28,7 @@
       <button class="register-link auth-open" type="button" data-auth-mode="register">Registrarse</button>
       <div class="account-menu" id="accountMenu" hidden>
         <button class="account-trigger" id="accountTrigger" type="button" aria-expanded="false"></button>
-        <div class="account-popover" id="accountPopover" hidden><span id="accountEmail" class="account-email"></span><button id="signOutButton" type="button">Cerrar sesión</button></div>
+        <div class="account-popover" id="accountPopover" hidden><span id="accountEmail" class="account-email"></span><a id="completeRegLink" href="https://alonsoarayaj.github.io/TelarApp/completar-registro.html" hidden>Completar registro</a><a href="https://alonsoarayaj.github.io/TelarApp/cuenta.html#autores">Mis autores</a><a href="https://alonsoarayaj.github.io/TelarApp/cuenta.html#configuracion">Configuración de cuenta</a><button id="signOutButton" type="button">Cerrar sesión</button></div>
       </div>
     </div>
     <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
@@ -120,9 +120,13 @@
       <button class="google-button" id="googleAuth" type="button"><span aria-hidden="true">G</span> Continuar con Google</button>
       <div class="auth-divider"><span>o con tu correo</span></div>
       <form id="authForm" novalidate>
-        <label class="auth-field" id="usernameField" hidden>Nombre de usuario<input id="authUsername" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="tu_nombre"></label>
+        <div id="registerFields" hidden>
+          <label class="auth-field">Nombre completo<input id="authFullName" name="fullname" type="text" maxlength="120" autocomplete="name" placeholder="Nombre y apellidos"><small class="auth-hint">Es privado: nadie más lo ve.</small></label>
+          <label class="auth-field">Fecha de nacimiento<input id="authBirth" name="birthdate" type="date" min="1900-01-01" autocomplete="bday"><small class="auth-hint">Es privada. Necesitas tener al menos 14 años.</small></label>
+        </div>
         <label class="auth-field">Correo electrónico<input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
         <label class="auth-field">Contraseña<input id="authPassword" name="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Al menos 6 caracteres"></label>
+        <label class="auth-field" id="confirmField" hidden>Confirmar contraseña<input id="authPassword2" name="password2" type="password" autocomplete="new-password" placeholder="Repite tu contraseña"></label>
         <button class="auth-submit" id="authSubmit" type="submit">Iniciar sesión</button>
       </form>
       <p class="auth-switch" id="authSwitch">¿Aún no tienes cuenta? <button type="button" data-auth-mode="register">Registrarse</button></p>
