@@ -91,8 +91,12 @@
   const authForm = document.getElementById('authForm');
   const authTitle = document.getElementById('authTitle');
   const authDescription = document.getElementById('authDescription');
-  const authUsername = document.getElementById('authUsername');
-  const usernameField = document.getElementById('usernameField');
+  const registerFields = document.getElementById('registerFields');
+  const authFullName = document.getElementById('authFullName');
+  const authBirth = document.getElementById('authBirth');
+  const confirmField = document.getElementById('confirmField');
+  const authPassword2 = document.getElementById('authPassword2');
+  const completeRegLink = document.getElementById('completeRegLink');
   const authEmail = document.getElementById('authEmail');
   const authPassword = document.getElementById('authPassword');
   const authSubmit = document.getElementById('authSubmit');
@@ -104,8 +108,38 @@
   const accountPopover = document.getElementById('accountPopover');
   const accountEmail = document.getElementById('accountEmail');
   const signOutButton = document.getElementById('signOutButton');
+  const TELARAPP = 'https://alonsoarayaj.github.io/TelarApp/';
+  const MIN_AGE = 14;
+  const REG_FLAG = 'telar:regPrompted';
   let authMode = 'login';
   let authClient = null;
+  let registrationChecked = false;
+
+  function ageFromDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!m) return null;
+    const now = new Date();
+    let age = now.getFullYear() - Number(m[1]);
+    const month = now.getMonth() + 1;
+    if (month < Number(m[2]) || (month === Number(m[2]) && now.getDate() < Number(m[3]))) age -= 1;
+    return Number(m[1]) < 1900 || age < 0 ? null : age;
+  }
+  function flagGet() { try { return sessionStorage.getItem(REG_FLAG); } catch (e) { return null; } }
+  function flagSet() { try { sessionStorage.setItem(REG_FLAG, '1'); } catch (e) { /* sin almacenamiento */ } }
+  function flagClear() { try { sessionStorage.removeItem(REG_FLAG); } catch (e) { /* sin almacenamiento */ } }
+  /* Si la cuenta no completó el registro, se muestra «Completar registro» en el menú y se
+     lleva a esa pantalla una vez por sesión del navegador (así nunca queda atrapada). */
+  async function checkRegistration() {
+    if (!authClient || registrationChecked) return;
+    registrationChecked = true;
+    try {
+      const { data, error } = await authClient.from('account_private').select('id').maybeSingle();
+      if (error) { registrationChecked = false; return; }
+      const incomplete = !data;
+      completeRegLink.hidden = !incomplete;
+      if (incomplete && !flagGet()) { flagSet(); window.location.href = TELARAPP + 'completar-registro.html'; }
+    } catch (e) { registrationChecked = false; }
+  }
 
   function authNotice(message, kind) {
     authMessage.textContent = message || '';
@@ -123,7 +157,8 @@
     authDescription.textContent = registering
       ? 'Regístrate para publicar tus relatos y darles un lugar en Telar.'
       : 'Inicia sesión para publicar tus relatos.';
-    usernameField.hidden = !registering;
+    registerFields.hidden = !registering;
+    confirmField.hidden = !registering;
     authPassword.autocomplete = registering ? 'new-password' : 'current-password';
     authSubmit.textContent = registering ? 'Crear cuenta' : 'Iniciar sesión';
     authSwitch.innerHTML = registering
@@ -139,7 +174,7 @@
       mobileMenu.hidden = true;
       mobileMenuToggle.setAttribute('aria-expanded', 'false');
     }
-    window.setTimeout(() => (authMode === 'register' ? authUsername : authEmail).focus(), 30);
+    window.setTimeout(() => (authMode === 'register' ? authFullName : authEmail).focus(), 30);
   }
   function closeAuth() {
     authModal.hidden = true;
@@ -153,6 +188,11 @@
       const label = (user.user_metadata && (user.user_metadata.username || user.user_metadata.full_name || user.user_metadata.name)) || user.email || 'Mi cuenta';
       accountTrigger.textContent = label;
       accountEmail.textContent = user.email || '';
+      window.setTimeout(checkRegistration, 0);
+    } else {
+      registrationChecked = false;
+      completeRegLink.hidden = true;
+      flagClear();
     }
   }
 
@@ -207,9 +247,14 @@
     const password = authPassword.value;
     if (!email || !password) { authNotice('Completa tu correo y contraseña.'); return; }
     if (password.length < 6) { authNotice('La contraseña debe tener al menos 6 caracteres.'); return; }
-    const username = authUsername.value.trim();
-    if (authMode === 'register' && username && (username.length < 3 || username.length > 24)) {
-      authNotice('El nombre de usuario debe tener entre 3 y 24 caracteres.'); return;
+    const fullName = authFullName.value.replace(/\s+/g, ' ').trim();
+    const birthDate = authBirth.value;
+    if (authMode === 'register') {
+      if (fullName.length < 2 || fullName.length > 120) { authNotice('Escribe tu nombre completo (entre 2 y 120 caracteres).'); return; }
+      const age = ageFromDate(birthDate);
+      if (age === null) { authNotice('Indica una fecha de nacimiento válida.'); return; }
+      if (age < MIN_AGE) { authNotice('Debes tener al menos ' + MIN_AGE + ' años para registrarte.'); return; }
+      if (password !== authPassword2.value) { authNotice('Las contraseñas no coinciden.'); return; }
     }
     setAuthBusy(true);
     try {
@@ -217,16 +262,16 @@
         const { data, error } = await authClient.auth.signUp({
           email, password,
           options: {
-            emailRedirectTo: window.location.origin + window.location.pathname,
-            data: username ? { username } : {}
+            emailRedirectTo: TELARAPP + 'completar-registro.html',
+            data: { full_name: fullName, birth_date: birthDate }
           }
         });
         if (error) throw error;
         if (data.session) {
-          authNotice('Tu cuenta está lista. Ya puedes usar Telar.', 'success');
-          window.setTimeout(closeAuth, 900);
+          authNotice('Tu cuenta está lista. Falta un último paso para completar tu registro.', 'success');
+          window.setTimeout(() => { window.location.href = TELARAPP + 'completar-registro.html'; }, 900);
         } else {
-          authNotice('Te enviamos un correo para confirmar tu cuenta. Después de confirmarlo, vuelve a Telar e inicia sesión.', 'success');
+          authNotice('Te enviamos un correo para confirmar tu cuenta. Al confirmarlo continuarás con tu registro.', 'success');
         }
       } else {
         const { error } = await authClient.auth.signInWithPassword({ email, password });
