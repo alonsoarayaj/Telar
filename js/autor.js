@@ -28,6 +28,32 @@
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) { fail('No se encontró este autor.'); return; }
   if (typeof fetch !== 'function') { fail('No se pudo cargar el autor.'); return; }
 
+  /* Obras publicadas por este autor (solo título y fecha; nunca se pide el contenido). */
+  const READER_URL = 'https://alonsoarayaj.github.io/TelarApp/leer.html?id=';
+  function loadWorks(authorId, box, note) {
+    fetch(SUPABASE_URL + '/rest/v1/stories?select=id,title,created_at&author_id=eq.' + encodeURIComponent(authorId) + '&order=created_at.desc&limit=50', {
+      headers: { apikey: SUPABASE_KEY }
+    })
+      .then(r => { if (!r.ok) throw new Error('error'); return r.json(); })
+      .then(rows => {
+        if (!rows.length) { note.textContent = 'Todavía no ha publicado obras.'; return; }
+        note.remove();
+        const list = document.createElement('ul'); list.className = 'obras-lista';
+        rows.forEach(row => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = READER_URL + encodeURIComponent(row.id);
+          const title = document.createElement('span');
+          title.textContent = row.title || 'Historia sin título';
+          const date = document.createElement('small');
+          date.textContent = row.created_at ? new Date(row.created_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+          link.appendChild(title); link.appendChild(date); item.appendChild(link); list.appendChild(item);
+        });
+        box.appendChild(list);
+      })
+      .catch(() => { note.textContent = 'No se pudieron cargar las obras.'; });
+  }
+
   fetch(SUPABASE_URL + '/rest/v1/authors?select=id,name,bio,photo_url&id=eq.' + encodeURIComponent(id), {
     headers: { apikey: SUPABASE_KEY, Accept: 'application/vnd.pgrst.object+json' }
   })
@@ -54,10 +80,11 @@
       card.appendChild(avatar); card.appendChild(info);
       const obras = document.createElement('section'); obras.className = 'autor-obras';
       const h2 = document.createElement('h2'); h2.textContent = 'Obras publicadas';
-      const none = document.createElement('p'); none.textContent = 'Todavía no ha publicado obras.';
+      const none = document.createElement('p'); none.textContent = 'Cargando obras…';
       obras.appendChild(h2); obras.appendChild(none);
       main.textContent = '';
       main.appendChild(card); main.appendChild(obras);
+      loadWorks(a.id, obras, none);
     })
     .catch(() => fail('No se encontró este autor.'));
 })();

@@ -306,7 +306,8 @@
   }
 
   function recentCard(story) {
-    const author = (story.profiles && story.profiles.username) || 'Anónimo';
+    const authorRow = Array.isArray(story.authors) ? story.authors[0] : story.authors;
+    const author = (authorRow && authorRow.name) || 'Anónimo';
     const initials = escapeHtml(author.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase() || '?');
     const date = story.created_at
       ? new Date(story.created_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -324,7 +325,7 @@
     /* Primero intenta incluir el nombre del autor; si falla la relación profiles,
        vuelve a consultar solo las columnas básicas para poder mostrar las historias. */
     const columnOptions = [
-      'id,title,created_at,author_id,profiles(username)',
+      'id,title,created_at,author_id,authors(name)',
       'id,title,created_at'
     ];
 
