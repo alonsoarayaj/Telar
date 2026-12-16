@@ -29,7 +29,7 @@
   if (typeof fetch !== 'function') { fail('No se pudo cargar el autor.'); return; }
 
   /* Obras publicadas por este autor (solo título y fecha; nunca se pide el contenido). */
-  const READER_URL = 'https://alonsoarayaj.github.io/TelarApp/leer.html?id=';
+  const READER_URL = 'https://telar-lector.github.io/telar-lector/?id=';
   function loadWorks(authorId, box, note) {
     fetch(SUPABASE_URL + '/rest/v1/stories?select=id,title,created_at&author_id=eq.' + encodeURIComponent(authorId) + '&order=created_at.desc&limit=50', {
       headers: { apikey: SUPABASE_KEY }

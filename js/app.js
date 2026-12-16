@@ -290,6 +290,7 @@
 
   /* ---------- Trabajos recientes: historias publicadas (Supabase) ---------- */
   const APP_URL = 'https://alonsoarayaj.github.io/TelarApp/';
+  const READER_URL = 'https://telar-lector.github.io/telar-lector/';
   const recentGrid = document.getElementById('recientes');
   const RECENT_MAX = 3;
   const demoRecent = recentGrid ? [...recentGrid.children] : [];
@@ -312,7 +313,7 @@
     const date = story.created_at
       ? new Date(story.created_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' })
       : '';
-    return '<a class="recent-card" href="' + APP_URL + 'leer.html?id=' + encodeURIComponent(story.id) + '">' +
+    return '<a class="recent-card" href="' + READER_URL + '?id=' + encodeURIComponent(story.id) + '">' +
       '<img src="' + coverFor(story) + '" alt="">' +
       '<div><h3>' + escapeHtml(story.title || 'Historia sin título') + '</h3>' +
       '<span class="tag">Nueva</span>' +
