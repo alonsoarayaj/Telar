@@ -291,6 +291,7 @@
   /* ---------- Trabajos recientes: historias publicadas (Supabase) ---------- */
   const APP_URL = 'https://alonsoarayaj.github.io/TelarApp/';
   const READER_URL = 'https://telar-lector.github.io/telar-lector/';
+  const COVER_BASE = SUPABASE_URL + '/storage/v1/object/public/story-covers/';
   const recentGrid = document.getElementById('recientes');
   const RECENT_MAX = 3;
   const demoRecent = recentGrid ? [...recentGrid.children] : [];
@@ -314,7 +315,7 @@
       ? new Date(story.created_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' })
       : '';
     return '<a class="recent-card" href="' + READER_URL + '?id=' + encodeURIComponent(story.id) + '">' +
-      '<img src="' + coverFor(story) + '" alt="">' +
+      '<img src="' + escapeHtml(story.cover_path || story.auto_cover_path ? COVER_BASE + encodeURI(story.cover_path || story.auto_cover_path) : coverFor(story)) + '" alt="">' +
       '<div><h3>' + escapeHtml(story.title || 'Historia sin título') + '</h3>' +
       '<span class="tag">Nueva</span>' +
       '<p class="author"><span class="author-avatar ' + AVATARS[hashOf(author) % AVATARS.length] + '">' + initials + '</span> ' + escapeHtml(author) + '</p>' +
@@ -326,6 +327,7 @@
     /* Primero intenta incluir el nombre del autor; si falla la relación profiles,
        vuelve a consultar solo las columnas básicas para poder mostrar las historias. */
     const columnOptions = [
+      'id,title,created_at,author_id,cover_path,auto_cover_path,authors(name)',
       'id,title,created_at,author_id,authors(name)',
       'id,title,created_at'
     ];

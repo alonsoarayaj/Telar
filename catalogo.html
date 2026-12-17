@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe5">
+  <meta name="description" content="Explora los relatos interactivos de Telar por categoría.">
+  <title>Catálogo — Telar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a class="brand" href="./" aria-label="Telar, inicio"><img src="assets/favicon.svg" alt="" class="brand-mark"><span>Telar</span></a>
+      <a class="cat-back" href="./" aria-label="Volver a la página principal"><span aria-hidden="true">←</span> Volver</a>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema" aria-pressed="false"><span class="switch-track"><span class="switch-icon switch-sun" aria-hidden="true">☀</span><span class="switch-icon switch-moon" aria-hidden="true">☾</span><span class="switch-thumb"></span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cat-top">
+      <p class="section-kicker">Todos los caminos</p>
+      <h1>Catálogo</h1>
+      <form id="searchForm" class="cat-search" role="search" autocomplete="off">
+        <label class="sr-only" for="searchInput">Buscar en el catálogo</label>
+        <input id="searchInput" type="search" placeholder="Título, autor, sinopsis, hashtag o categoría. Pulsa Enter para buscar" enterkeyhint="search">
+        <button type="submit" class="cat-search-btn">Buscar</button>
+      </form>
+      <p id="searchInfo" class="cat-info" hidden></p>
+    </section>
+
+    <div id="rows" aria-live="polite"></div>
+    <p id="status" class="empty-state">Cargando el catálogo…</p>
+  </main>
+
+  <div class="cat-modal" id="synModal" hidden>
+    <div class="cat-backdrop" data-close></div>
+    <section class="cat-dialog" role="dialog" aria-modal="true" aria-labelledby="synTitle">
+      <button class="cat-close" type="button" aria-label="Cerrar" data-close>×</button>
+      <h2 id="synTitle"></h2>
+      <p class="cat-dialog-author" id="synAuthor"></p>
+      <div class="cat-dialog-body" id="synBody" tabindex="0"></div>
+      <div class="cat-dialog-tags" id="synTags"></div>
+      <div class="cat-dialog-foot"><a class="button button-primary" id="synRead" href="#">Leer la historia</a></div>
+    </section>
+  </div>
+
+  <script src="js/catalogo.js"></script>
+</body>
+</html>
