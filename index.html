@@ -8,6 +8,7 @@
   <title>Telar — Historias que se eligen</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/interruptor.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -16,14 +17,14 @@
     <div class="header-left">
       <a class="brand" href="#" aria-label="Telar, inicio"><img src="assets/favicon.svg" alt="" class="brand-mark"><span>Telar</span></a>
       <nav class="main-nav" aria-label="Principal">
+        <a href="#descubrir">¿Qué es Telar?</a>
         <a href="https://alonsoarayaj.github.io/TelarApp/">App Telar</a>
         <a href="catalogo.html">Catálogo</a>
-        <a href="#comunidad">Comunidad</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
     <div class="header-actions">
-      <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema" aria-pressed="false"><span class="switch-track"><span class="switch-icon switch-sun" aria-hidden="true">☀</span><span class="switch-icon switch-moon" aria-hidden="true">☾</span><span class="switch-thumb"></span></span></button>
+      <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema" aria-pressed="false"><span class="switch-track"><span class="switch-icon switch-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="switch-icon switch-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></span><span class="switch-thumb"></span></span></button>
       <button class="login-link auth-open" type="button" data-auth-mode="login">Iniciar sesión</button>
       <button class="register-link auth-open" type="button" data-auth-mode="register">Registrarse</button>
       <div class="account-menu" id="accountMenu" hidden>
@@ -35,9 +36,9 @@
       <span class="menu-glyph">☰</span>
     </button>
     <nav id="mobileMenu" class="mobile-menu" aria-label="Menú móvil" hidden>
+      <a href="#descubrir">¿Qué es Telar?</a>
       <a href="https://alonsoarayaj.github.io/TelarApp/">App Telar</a>
       <a href="catalogo.html">Catálogo</a>
-      <a href="#comunidad">Comunidad</a>
       <a href="#contacto">Contacto</a>
       <div class="mobile-menu-divider"></div>
       <button class="mobile-auth auth-open" type="button" data-auth-mode="login">Iniciar sesión</button>

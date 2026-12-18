@@ -1,0 +1,22 @@
+/* Interruptor claro/oscuro: más grande, con íconos de trazo grueso centrados en cada mitad.
+   Es independiente: se carga después de los demás estilos y no modifica ninguno. */
+.theme-toggle{width:64px;height:34px;padding:3px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface-2);display:inline-flex;align-items:center;justify-content:flex-start;cursor:pointer;color:var(--ink);
+  transition:background .2s,border-color .2s}
+.switch-track{position:relative;width:100%;height:100%;display:flex;align-items:center}
+.switch-thumb{position:absolute;left:0;top:50%;width:26px;height:26px;border-radius:50%;background:var(--accent);
+  box-shadow:0 1px 4px rgba(0,0,0,.18);transform:translate(0,-50%);transition:transform .22s ease,background .22s ease;z-index:1}
+.theme-toggle[data-mode="dark"] .switch-thumb{transform:translate(28px,-50%)}
+.switch-icon{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;display:flex;align-items:center;
+  justify-content:center;z-index:2;font-size:0;line-height:1;color:var(--muted);pointer-events:none}
+.switch-icon svg{width:16px;height:16px;display:block}
+.switch-sun{left:0}
+.switch-moon{right:0}
+.theme-toggle:not([data-mode="dark"]) .switch-sun{color:#fff8ef}
+.theme-toggle[data-mode="dark"] .switch-moon{color:#2b1b10}
+@media(max-width:720px){
+  .theme-toggle{width:60px;height:34px}
+  .switch-thumb{width:26px;height:26px}
+  .theme-toggle[data-mode="dark"] .switch-thumb{transform:translate(24px,-50%)}
+  .switch-icon{width:24px}
+}
