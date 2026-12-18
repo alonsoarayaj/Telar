@@ -2,7 +2,6 @@
 .cat-back{font-size:14px;font-weight:600;color:var(--muted);padding:8px 0;white-space:nowrap}
 .cat-back:hover,.cat-back:focus-visible{color:var(--ink)}
 .cat-top{margin-bottom:30px}
-.cat-top h1{margin:0 0 18px;font-size:clamp(34px,4vw,48px);letter-spacing:-1.2px}
 .cat-search{display:flex;gap:10px;max-width:640px}
 .cat-search input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:30px;padding:0 20px;background:var(--surface);color:var(--ink);font-size:14px;outline:none}
 .cat-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}

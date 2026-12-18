@@ -9,7 +9,7 @@
   const READER_URL = 'https://telar-lector.github.io/telar-lector/?id=';
   const AUTHOR_URL = 'autor.html?id=';
   const MAX_STORIES = 500;   /* tope de historias cargadas; si se supera, habrá que buscar en el servidor */
-  const MIN_ROW = 3;         /* una categoría necesita 3 historias para verse en la vista normal */
+  const MIN_ROW = 1;         /* historias mínimas para que una categoría se vea en la vista normal (antes 3) */
   const NEW_DAYS = 7;
   const EMPTY_SYN = 'Este relato todavía no tiene una sinopsis. ¡Pronto podrás conocer de qué trata!';
   const $ = id => document.getElementById(id);
