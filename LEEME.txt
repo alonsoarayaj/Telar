@@ -1,4 +1,6 @@
-Corrección puntual del wordmark duplicado en Telar Principal.
+Corrección de centrado óptico del wordmark del HERO.
 
-Reemplazar únicamente css/styles.css en el repositorio.
-No reemplazar index.html ni los SVG. No cambia tamaños ni composición.
+1. Reemplazar index.html en la raíz.
+2. Añadir los dos SVG nuevos dentro de assets/.
+No reemplazar styles.css ni los SVG usados en el encabezado.
+El ajuste recorta el espacio vacío interno del SVG para centrar el texto visualmente bajo el isotipo. No altera las letras ni el espaciado aprobado.
