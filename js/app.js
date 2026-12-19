@@ -8,9 +8,25 @@
   const emptyState = document.getElementById('emptyState');
   let activeGenre = 'Todos';
 
+  const incomingTheme = new URLSearchParams(window.location.search).get('theme');
   const savedTheme = localStorage.getItem('telar-theme');
   const preferredDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  setTheme(savedTheme || (preferredDark ? 'dark' : 'light'));
+  const initialTheme = incomingTheme === 'dark' || incomingTheme === 'light'
+    ? incomingTheme
+    : (savedTheme || (preferredDark ? 'dark' : 'light'));
+  setTheme(initialTheme);
+
+  // La página principal y TelarApp viven en orígenes distintos.
+  // Pasamos el tema por URL al entrar a la aplicación.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const target = new URL(link.href, window.location.href);
+    if (target.origin === window.location.origin && target.pathname.startsWith('/TelarApp/')) {
+      target.searchParams.set('theme', root.dataset.theme || 'light');
+      link.href = target.toString();
+    }
+  }, true);
 
   function setTheme(theme) {
     root.dataset.theme = theme;

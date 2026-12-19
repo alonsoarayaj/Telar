@@ -1,6 +1,6 @@
-Corrección de centrado óptico del wordmark del HERO.
+TELAR PRINCIPAL — puente de tema
 
-1. Reemplazar index.html en la raíz.
-2. Añadir los dos SVG nuevos dentro de assets/.
-No reemplazar styles.css ni los SVG usados en el encabezado.
-El ajuste recorta el espacio vacío interno del SVG para centrar el texto visualmente bajo el isotipo. No altera las letras ni el espaciado aprobado.
+Reemplaza js/app.js en el repositorio Telar Principal.
+Al abrir enlaces a TelarApp se añade el tema vigente en ?theme=light|dark.
+Esto debe publicarse junto con la versión actualizada de TelarApp para que el tema
+se mantenga en ambos sentidos.
