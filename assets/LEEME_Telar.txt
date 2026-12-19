@@ -1,0 +1,13 @@
+PAQUETE MAESTRO DE IDENTIDAD — TELAR
+
+Archivos principales:
+- Telar_Logo_Principal.svg: logo horizontal, fondo transparente, colores originales.
+- Telar_Logo_Fondo_Claro.svg: variante para fondos claros, lettering terracota.
+- Telar_Isotipo.svg: símbolo independiente.
+- PNG principal en 3000 px y variante para fondo claro.
+- favicon.ico y PNG del isotipo en 16, 24, 32, 48, 64, 128, 180, 192, 256 y 512 px.
+
+Nota: el archivo AI original se conserva sin modificaciones. Los SVG exportados contienen trazados vectoriales; el lettering se exportó como contornos para evitar dependencias de fuentes.
+
+
+Actualización: wordmark aprobado con espaciado definitivo entre caracteres. El isotipo y sus exportaciones no cambian.
