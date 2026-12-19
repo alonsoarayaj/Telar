@@ -1,0 +1,4 @@
+Corrección únicamente del color del wordmark del HERO en modo oscuro.
+El SVG oscuro ahora usa marfil #F5EAD9 en lugar de terracota.
+Reemplaza assets/telar-wordmark-dark-hero.svg en GitHub.
+No reemplaces index.html, styles.css ni otros recursos.
