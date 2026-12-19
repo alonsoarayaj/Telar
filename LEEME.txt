@@ -1,0 +1,4 @@
+Corrección puntual del wordmark duplicado en Telar Principal.
+
+Reemplazar únicamente css/styles.css en el repositorio.
+No reemplazar index.html ni los SVG. No cambia tamaños ni composición.
