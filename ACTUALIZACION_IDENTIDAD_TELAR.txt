@@ -1,0 +1,19 @@
+# Telar Principal — actualización visual inicial
+
+Cambios aplicados:
+- Se definieron tokens tipográficos compartidos: Playfair Display, DM Sans y Georgia (lectura).
+- Se actualizó el terracota principal a #A6401F.
+- Se conservó el acento ámbar #E2A04D en modo oscuro.
+- Los botones primarios ahora utilizan el acento principal del tema (terracota en claro y ámbar en oscuro) con su color de texto correspondiente.
+- El catálogo y la página de autor consumen la variable tipográfica de títulos.
+
+Sin cambios:
+- JavaScript y lógica de autenticación/catálogo.
+- Preferencia y clave local de tema (`telar-theme`).
+- Rutas, estructura de datos e integraciones.
+- Logotipo y recursos de marca.
+
+Pendiente de revisión:
+- Validación visual en navegador y contraste WCAG de todos los estados.
+- Actualización de favicon e iconos con el paquete maestro.
+- Revisión integral de colores de estados y componentes menos frecuentes.
